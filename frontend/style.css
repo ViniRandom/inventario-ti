@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2933; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #0b3d91; color: #fff; }
+header h1 { font-size: 1.25rem; margin: 0; }
+header a { color: #fff; margin-left: 1rem; }
+main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
+.card { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+input, select { padding: .6rem; border: 1px solid #cbd2d9; border-radius: 6px; font-size: .95rem; }
+.acoes { display: flex; gap: .5rem; }
+button { padding: .6rem 1rem; border: 0; border-radius: 6px; background: #0b3d91; color: #fff; cursor: pointer; }
+button.secundario { background: #e4e7eb; color: #1f2933; }
+button.perigo { background: #c62828; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #e4e7eb; font-size: .9rem; }
+td.acoes-linha { white-space: nowrap; }
+td.acoes-linha button { padding: .35rem .6rem; font-size: .8rem; }
+.centro { display: flex; min-height: 100vh; align-items: center; justify-content: center; }

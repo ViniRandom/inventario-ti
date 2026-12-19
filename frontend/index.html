@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventário de TI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Inventário de TI</h1>
+    <div class="user">
+      <span id="usuario">...</span>
+      <a href="/logout">Sair</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="form-titulo">Novo equipamento</h2>
+      <form id="form">
+        <input type="hidden" id="id">
+        <input id="nome" placeholder="Nome (ex.: Notebook Dell 5420)" required>
+        <select id="tipo" required>
+          <option value="">Tipo</option>
+          <option>Notebook</option>
+          <option>Desktop</option>
+          <option>Monitor</option>
+          <option>Celular</option>
+          <option>Impressora</option>
+          <option>Rede</option>
+          <option>Outro</option>
+        </select>
+        <input id="patrimonio" placeholder="Nº de patrimônio">
+        <input id="responsavel" placeholder="Responsável">
+        <select id="status" required>
+          <option>Em uso</option>
+          <option>Estoque</option>
+          <option>Manutenção</option>
+          <option>Descartado</option>
+        </select>
+        <div class="acoes">
+          <button type="submit">Salvar</button>
+          <button type="button" id="cancelar" class="secundario" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Equipamentos</h2>
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Patrimônio</th><th>Responsável</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p id="vazio" hidden>Nenhum equipamento cadastrado.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
