@@ -1,6 +1,18 @@
 # Inventário de TI na nuvem (Azure)
 
-CRUD de equipamentos de TI com login corporativo pelo **Microsoft Entra ID**, API serverless e banco NoSQL. A infraestrutura é criada com **Terraform** e o deploy é automático com **GitHub Actions**. Tudo roda em planos gratuitos do Azure.
+CRUD de equipamentos de TI com login corporativo pelo **Microsoft Entra ID**, API serverless e banco NoSQL. A infraestrutura é criada com **Terraform** e o deploy é automático com **GitHub Actions**. Projetado para rodar em planos gratuitos do Azure.
+
+> **Status:** testado localmente com o emulador do Static Web Apps (login e roles) e o emulador do Cosmos DB. Deploy no Azure em andamento.
+
+## Telas
+
+| Login (Entra ID simulado) | Sistema |
+|---|---|
+| ![Login](docs/login.png) | ![Sistema](docs/sistema.png) |
+
+| Dado gravado no Cosmos DB | Log da API |
+|---|---|
+| ![Cosmos DB](docs/cosmos-db.png) | ![Log da API](docs/log-api.png) |
 
 ## Arquitetura
 
