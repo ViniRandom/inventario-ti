@@ -1,6 +1,6 @@
 const { app } = require('@azure/functions');
 const { randomUUID } = require('crypto');
-const { getContainer } = require('../lib/cosmos');
+const { repo } = require('../lib/repo');
 const { exigirAcesso } = require('../lib/auth');
 
 const CAMPOS = ['nome', 'tipo', 'patrimonio', 'responsavel', 'status'];
@@ -31,12 +31,8 @@ app.http('equipamentos', {
     if (erro) return erro;
 
     try {
-      const container = await getContainer();
       if (request.method === 'GET') {
-        const { resources } = await container.items
-          .query('SELECT * FROM c ORDER BY c.criadoEm DESC')
-          .fetchAll();
-        return { jsonBody: resources };
+        return { jsonBody: await repo.listar() };
       }
 
       const { dados, erro: invalido } = validar(await lerBody(request));
@@ -49,8 +45,7 @@ app.http('equipamentos', {
         criadoPor: user.userDetails,
         criadoEm: new Date().toISOString(),
       };
-      const { resource } = await container.items.create(item);
-      return { status: 201, jsonBody: resource };
+      return { status: 201, jsonBody: await repo.criar(item) };
     } catch (e) {
       context.error(e);
       return { status: 500, jsonBody: { erro: 'Erro interno' } };
@@ -70,21 +65,17 @@ app.http('equipamento', {
     const id = request.params.id;
 
     try {
-      const container = await getContainer();
-      const ref = container.item(id, id); // partition key = /id
-
       if (request.method === 'GET') {
-        const { resource } = await ref.read();
-        return resource ? { jsonBody: resource } : { status: 404 };
+        const item = await repo.obter(id);
+        return item ? { jsonBody: item } : { status: 404 };
       }
 
       if (request.method === 'DELETE') {
-        await ref.delete();
-        return { status: 204 };
+        return (await repo.excluir(id)) ? { status: 204 } : { status: 404 };
       }
 
       // PUT
-      const { resource: atual } = await ref.read();
+      const atual = await repo.obter(id);
       if (!atual) return { status: 404 };
 
       const { dados, erro: invalido } = validar(await lerBody(request));
@@ -96,10 +87,8 @@ app.http('equipamento', {
         alteradoPor: user.userDetails,
         alteradoEm: new Date().toISOString(),
       };
-      const { resource } = await ref.replace(atualizado);
-      return { jsonBody: resource };
+      return { jsonBody: await repo.atualizar(atualizado) };
     } catch (e) {
-      if (e.code === 404) return { status: 404 };
       context.error(e);
       return { status: 500, jsonBody: { erro: 'Erro interno' } };
     }

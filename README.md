@@ -102,20 +102,17 @@ Mande o link do convite para a pessoa. Depois de aceitar, ela entra no sistema.
 
 ## Rodar localmente (sem conta no Azure)
 
-Tudo roda no PC: o SWA CLI simula o Static Web Apps e o login, e o emulador faz o papel do Cosmos DB.
+Tudo roda no PC: o SWA CLI simula o Static Web Apps e o login. Sem `COSMOS_CONNECTION_STRING`, a API salva os dados no arquivo `api/dados-local.json` em vez do Cosmos DB.
 
 ```powershell
-# 1. Ferramentas (uma vez só)
-winget install CoreyButler.NVMforWindows Microsoft.Azure.CosmosEmulator
-# reabra o PowerShell como administrador
+# 1. Ferramentas (uma vez só, PowerShell como administrador)
+winget install CoreyButler.NVMforWindows
 nvm install 22
 nvm use 22
 npm install -g @azure/static-web-apps-cli azure-functions-core-tools@4
 
-# 2. Abra o "Azure Cosmos DB Emulator" pelo menu Iniciar e espere iniciar
-
-# 3. Rodar o projeto
-cd C:\Projetos\inventario-ti\api
+# 2. Rodar o projeto
+cd api
 copy local.settings.example.json local.settings.json
 npm install
 cd ..
@@ -124,7 +121,7 @@ swa start frontend --api-location api
 
 Acesse **http://localhost:4280**. Na tela de login simulada, preencha um usuário qualquer e, em **User's roles**, coloque `inventario`.
 
-> `local.settings.example.json` já aponta para o emulador. A chave dele é pública e só funciona no seu PC.
+> A camada de dados (`api/src/lib/repo.js`) escolhe sozinha: arquivo local no PC, Cosmos DB na nuvem.
 
 ## Custo
 
